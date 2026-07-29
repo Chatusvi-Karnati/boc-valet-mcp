@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "bank-of-canada": {
+      "command": "boc-valet-mcp"
+    }
+  }
+}

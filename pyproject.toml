@@ -1,0 +1,40 @@
+[project]
+name = "boc-valet-mcp"
+version = "1.0.0"
+description = "An MCP server exposing the Bank of Canada Valet API (exchange rates, interest rates, inflation) to LLM agents."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Chatusvi Karnati" }]
+keywords = ["mcp", "model-context-protocol", "llm", "bank-of-canada", "finance", "data-engineering"]
+
+dependencies = [
+    "mcp>=1.13,<2",
+    "httpx>=0.27",
+    "pydantic>=2.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.5"]
+
+[project.scripts]
+boc-valet-mcp = "boc_valet_mcp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/Chatusvi-Karnati/boc-valet-mcp"
+"Bank of Canada Valet API" = "https://www.bankofcanada.ca/valet/docs"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/boc_valet_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
